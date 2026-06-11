@@ -1,0 +1,425 @@
+<html>
+<head>
+<title>File Uploader</title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+
+<style>
+  input.MustInput {font-size:10px; border-style:solid; border-color: red;  FONT-FAMILY: Arial,Verdana; font-weight:normal;  }
+  input.OptInput  {font-size:10px;  border-style:solid; border-color: green; FONT-FAMILY: Arial,Verdana; font-weight:normal;  }
+  input.FileInput {font-size:10px;  border-style:ridge; border-color: black; FONT-FAMILY: Arial,Verdana; font-weight:normal;  }
+</style>
+<script LANGUAGE="JavaScript">
+
+
+function trimHead( str )
+{
+   var len = str.length;
+   var idx;
+   for ( idx = 0; idx < len; idx++ )
+   {
+     if ( str.charAt( idx ) != ' ' )
+         return str.substring ( idx );
+   }
+
+   return "";
+}
+
+function trimTail( str )
+{
+   var len = str.length;
+   var idx;
+   for ( idx = len-1; idx >= 0; idx-- )
+   {
+     if ( str.charAt(idx) != ' ' )
+        return  str.substring( 0, idx+1 );
+   }
+
+   return "";
+}
+
+   
+
+function trim( str )
+{
+    return trimTail( trimHead(str) );
+}
+
+function validValue( str ) 
+{
+   if ( str == null )
+      return false;
+      
+   str = trim(str);
+   if ( str.length == 0 )
+      return false;
+  
+   return true;  
+}
+
+
+function checkAddress() 
+{
+    var city        = trim( document.FileUploader.City.value );
+	var street_addr = trim( document.FileUploader.StreetAddress.value );
+	var state_zip   = trim( document.FileUploader.StateZip.value );
+	var country     = trim( document.FileUploader.Country.value ).toUpperCase();
+	var lengths = [city.length, street_addr.length, state_zip.length, country.length];
+	var count   = 0;
+	var idx     = 0;
+	for ( idx = 0; idx < lengths.length; idx++ )
+	   if ( lengths[idx] > 0 ) count++;
+	 
+	if ( count == 1 && lengths[3] != 0 )
+	   return true;
+	   
+	if ( count == 0 || count == 4 )
+	    return true;
+	
+	if ( count == 3 && ( country.indexOf("US") > 0 || 
+	      ( country.indexOf("UNITED") > 0 && country.indexOf("STATES") > 0 ) ))
+    {
+        alert("Ban phai dien vao so nha, ten duong, thanh pho, tieu bang/tinh, Zip code/So Vung va ten quoc gia");
+	    // alert("You should enter Street address, city, State Zip and Country");
+		return false;
+    }
+	
+	if ( count == 3 && lengths[2] == 0 )
+	    return true;
+		
+    alert("Ban phai dien vao so nha, ten duong, thanh pho, tieu bang/tinh, Zip code/So Vung va ten quoc gia");    
+
+	return false;		
+
+} 
+
+function checkMemberName1()
+{
+	var member_name1  = trim( document.FileUploader.MemberName1.value );
+    if  ( member_name1.length == 0 ) {
+         // alert("You should enter your name with diacritical marks");
+         alert("Ban phai dien ten ban (co dau)");
+	     return false;
+    }
+	else
+	   return true;
+}
+
+function checkMemberName2()
+{
+	var member_name2  = trim( document.FileUploader.MemberName2.value );
+    if  ( member_name2.length == 0 ) {
+         // alert("You should enter your name without diacritical marks");
+         alert("Ban phai dien ten ban (khong dau)");
+
+	     return false;
+    }
+	else
+	   return true;
+}
+
+function checkClassYear()
+{
+    var class_year = trim( document.FileUploader.ClassYear.value );
+	if ( class_year.length == 0 ) {
+	   // alert("You should enter the school( PKy or LHP ) and the class year ( 60-67 )");
+	   alert("Ban phai dien ten truong (Pky hoac LHP) va nam hoc (ti du 60-67) ");
+	   return false;
+	}
+	else 
+	   return true;   
+	   
+}
+
+function checkPhone() {
+
+	var home_phone = trim( document.FileUploader.HomePhone.value );
+	var work_phone = trim( document.FileUploader.WorkPhone.value );
+	var fax_phone  = trim( document.FileUploader.FaxPhone.value );
+	var cell_phone = trim( document.FileUploader.CellPhone.value );
+	
+	var phones = [home_phone, work_phone, fax_phone, cell_phone];
+	var count = 0;
+
+	for ( var idx = 0; idx < phones.length; idx++ ) {
+	   if ( phones[idx] != null && phones[idx].length > 0 && phones[idx].length < 9 ) {
+	      // alert("The phone number should include area code" );
+	      alert("So phone phai co ma so khu vuc hoac thanh pho (area code)");
+		  return false;
+	   }
+	   else
+	      count++;
+	}
+	
+	return true;
+}
+ 
+function checkEmail() {
+
+	var home_email     = trim( document.FileUploader.HomeEmail.value );
+	var work_email     = trim( document.FileUploader.WorkEmail.value );
+	var yahoo_email    = trim( document.FileUploader.YahooEmail.value );
+	var hotmail_email  = trim( document.FileUploader.HotmailEmail.value );
+	
+	var emails         = [home_email, work_email, yahoo_email, hotmail_email];
+	var count = 0;
+	
+	for ( var idx = 0; idx < emails.length; idx++ ) {
+	   if ( emails[idx] != null && emails[idx].length > 0 && emails[idx].indexOf("@") < 0 ) {
+	      // alert(emails[idx] + " is invalid for email address" );
+	      alert(emails[idx] + " khong phai la dia chi email");
+		  return false;
+	   }
+	   else
+	      count++;
+	}
+
+	return true;
+}  
+
+function checkWebsite() {
+
+   var website = (trim( document.FileUploader.Website.value )).toLowerCase();
+  
+   if ( website.length == 0 )
+       return true;
+	   
+   if ( website.indexOf("http://") != 0 ) {
+       // alert(website + " is invalid URL for website");
+       alert( website + " khong phai la dia chi website");
+	   return false;
+   }
+   else
+       return true;
+ 
+} 
+
+function checkScale()
+{
+   if ( !validValue(document.FileUploader.ScaleFactor.value) )
+   {
+       // alert("Bån phäi dùng tÌ lŒ tØ 0.1 Ç‰n 5.0");
+       alert("Ban phai dung ti le trong khoang 0.1 den 5.0");
+	   return false;
+   }
+	 
+   
+   var scale = parseFloat(trim( document.FileUploader.ScaleFactor.value ));
+   if ( isNaN( scale ) )
+   {
+       // alert(scale + " is invalid for a number" );
+       alert(scale + " khong phai la so ti le");
+	   return false;
+   }
+   if ( scale < 0.1 || scale > 5.0 )
+   {
+       // alert("Scale should be between 0.1 and 5.0" );
+       alert("Ti le phai o trong khoang 0.1 den 5.0");
+	   return false;
+   }
+   
+   return true;
+   
+}
+
+function validateInputs()
+{
+
+ 
+   var member_name1_ok = checkMemberName1();
+   var member_name2_ok = checkMemberName2();
+   var class_year_ok   = checkClassYear();
+   var address_ok      = checkAddress();   
+   var phone_ok        = checkPhone(); 
+   var email_ok        = checkEmail();
+   var website_ok      = checkWebsite();
+   var scale_ok        = checkScale();
+   
+   var result = ( member_name1_ok && member_name2_ok && class_year_ok && address_ok && phone_ok && email_ok && website_ok && scale_ok );
+   
+   if ( result == false )
+      // alert("Please fix the input errors and resubmit");
+      alert("Xin ban sua loi va submit lai");
+	  
+   return result;
+   
+}
+
+</script>
+
+</head>
+
+<body bgcolor="#FFFFFF">
+<table background="images/SmallBustOfPetrusTruongVinhKy.jpg" width="761" border="0" cellspacing="1" cellpadding="2">
+  <form  name ="FileUploader" method="POST" enctype="MULTIPART/FORM-DATA" ACTION="http://www.vietngu.org/servlet/UploadFile" OnSubmit="return validateInputs()"  >
+    <tr> 
+      <td width="1" align="center">&nbsp;</td>
+      <td colspan="9" align="center"> 
+        <p align="center"><b><font size="3" face="Arial" color="#0000FF">Gia Nh&#7853;p 
+          Nhóm Thân H&#7919;u Petrus Ký&nbsp;</font></b></p>
+        <p>&nbsp;</p>
+      </td>
+      <td width="10">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="1" height="27">&nbsp;</td>
+      <td width="231" height="27"><font color="#0000FF" face="Arial" size="2">Tên 
+        H&#7885; (1)</font></td>
+      <td height="27" colspan="8"> <font face="Arial" size="1"> 
+        <input type="hidden" name="UploadDir" value="/home/sites/www.vietngu.org/web/petrusky/members/images" >
+        <!-- full path of image file-->
+        <input type="hidden" name="ImageDir"  value="/petrusky/members/images" >
+        <!-- rel path of image file -->
+        <input type="hidden" name="HtmlDir"   value="/home/sites/www.vietngu.org/web/petrusky/members" >
+        <!-- abs path of html file -->
+        <input class="MustInput" type="text" name="MemberName1" value="" size="30" maxlength="100" >
+        (Dùng ch&#7919; Vi&#7879;t có d&#7845;u. Thí d&#7909;: Ph&#7841;m Trung 
+        Ngh&#297;a) </font> </td>
+      <td colspan="2" height="27" width="10">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="1" height="27">&nbsp;</td>
+      <td width="231" height="27"><font face="Arial" color="#0000FF" size="2">Tên 
+        H&#7885; (2)</font></td>
+      <td height="27" colspan="8"> <font face="Arial" size="1"> 
+        <input class="MustInput" type="text" name="MemberName2" value="" size="30" maxlength="100" >
+        (Dùng ch&#7919; Vi&#7879;t không d&#7845;u. Thí d&#7909;: Pham Trung Nghia 
+        )</font></td>
+      <td colspan="2" height="27" width="10">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="1" height="27">&nbsp;</td>
+      <td width="231" height="27"><font face="Arial" size="2" color="#0000FF"> 
+        N&#259;m H&#7885;c </font> </td>
+      <td height="27" colspan="8"> <font face="Arial" size="1"> 
+        <input class="MustInput" type="text" name="ClassYear" value="" size="30" maxlength="100" >
+        (Thí d&#7909;: PKy 60-67, LHP 70-77 )</font></td>
+      <td colspan="2" height="27" width="10">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="1" height="27">&nbsp;</td>
+      <td width="231" height="27"> <font size="2" face="Arial" color="#0000FF"> 
+        S&#7889;&nbsp; nhà &amp; Tên &#273;&#432;&#7901;ng</font></td>
+      <td height="27" colspan="8"> <font face="Arial" size="1"> 
+        <input class="OptInput" type="text" name="StreetAddress" value="" size="30" maxlength="100">
+        (Thí d&#7909;: 1600 Pensylvanian Ave, 12/6A C&#432; Xá L&#7919;&nbsp; 
+        Gia )</font></td>
+      <td width="10" height="27">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="1" height="27">&nbsp;</td>
+      <td width="231" height="27"> <font size="2" face="Arial" color="#0000FF"> 
+        Thành Ph&#7889;&nbsp; </font></td>
+      <td height="27" colspan="8"> <font face="Arial" size="1"> 
+        <input class="OptInput" type="text" name="City" value="" size="30" maxlength="100">
+        (Thí d&#7909;: San Fransciso,&nbsp; 70567 Stuttgart, Q2 TP-HCM )</font></td>
+      <td width="10" height="27">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="1" height="17">&nbsp;</td>
+      <td width="231" height="17"> <font size="2" face="Arial" color="#0000FF"> 
+        Ti&#7875;u Bang + Zip Code / T&#7881;nh</font></td>
+      <td height="17" colspan="8"> <font face="Arial" size="1"> 
+        <input class="OptInput" type="text" name="StateZip" value="" size="30" maxlength="100">
+        (Thí d&#7909;: CA 92647, Khánh Hòa, &#273;&#7875; tr&#7889;ng OK&nbsp; 
+        )</font></td>
+      <td width="10" height="17">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="1" height="27">&nbsp;</td>
+      <td width="231" height="27"> <font size="2" face="Arial" color="#0000FF"> 
+        Qu&#7889;c gia </font></td>
+      <td height="27" colspan="8"> <font face="Arial" size="1"> 
+        <input  class="MustInput" type="text" name="Country" value="" size="30" maxlength="100">
+        (Thí d&#7909;: USA, Vietnam, Australia, Germany )</font></td>
+      <td width="10" height="27">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="1"  height="27">&nbsp;</td>
+      <td width="231" height="27"> <font face="Arial, Helvetica, sans-serif" size="2" color="#0000FF">Ði&#7879;n 
+        Tho&#7841;i</font></td>
+      <td height="27" width="110"><font face="Arial" size="1"> <font color="#0000FF">Nhà</font><br>
+        <input  class="OptInput" type="text" name="HomePhone" value="" size="20" maxlength="100">
+        </font></td>
+      <td height="27" width="110"><font face="Arial" size="1"> <font color="#0000FF">S&#7903;</font><br>
+        <input  class="OptInput" type="text" name="WorkPhone" value="" size="20" maxlength="100">
+        </font></td>
+      <td height="27" width="110"><font face="Arial" size="1"> <font color="#0000FF">Fax</font><br>
+        <input class="OptInput" type="text" name="FaxPhone" value="" size="20" maxlength="100">
+        </font></td>
+      <td height="27" width="110"><font face="Arial" size="1"> <font color="#0000FF">Cell</font><br>
+        <input  class="OptInput" type="text" name="CellPhone" value="" size="20" maxlength="100">
+        </font></td>
+      <td width="18"  height="27">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="1"  height="27">&nbsp;</td>
+      <td width="231" height="27"> <font face="Arial, Helvetica, sans-serif" size="2" color="#0000FF">Email</font></td>
+      <td height="27" width="110"><font face="Arial" size="1"> <font color="#0000FF">Nhà</font><br>
+        <input  class="OptInput" type="text" name="HomeEmail" value="" size="20" maxlength="100">
+        </font></td>
+      <td height="27" width="110"><font face="Arial" size="1"> <font color="#0000FF">S&#7903;</font><br>
+        <input  class="OptInput" type="text" name="WorkEmail" value="" size="20" maxlength="100">
+        </font></td>
+      <td height="27" width="110"><font face="Arial" size="1" color="#0000FF"> 
+        Yahoo</font><font face="Arial" size="1"><br>
+        <input  class="OptInput" type="text" name="YahooEmail" value="" size="20" maxlength="100">
+        </font></td>
+      <td height="27" width="110"><font face="Arial" size="1" color="#0000FF"> 
+        Hotmail</font><font face="Arial" size="1"><br>
+        <input  class="OptInput"  type="text" name="HotmailEmail" value="" size="20" maxlength="100">
+        </font></td>
+      <td width="18"  height="27">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="1" height="27">&nbsp;</td>
+      <td width="231" height="27"> <font face="Arial" size="2" color="#0000FF"> 
+        &#7842;nh</font></td>
+      <td height="27" colspan="8"> <font face="Arial" size="1"> 
+        <input  class="FileInput" type="file" name="ImageName" value="" size="50" maxlength="100">
+        &nbsp; &nbsp;<font size="2" color="#0000FF">T&#7881; L&#7879; </font> 
+        <input  class="OptInput" type="text" name="ScaleFactor" value="1.0" size="10" maxlength="5">
+        </font></td>
+      <td width="10" height="27">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="1" height="27">&nbsp;</td>
+      <td width="231" height="27"> <font size="2" face="Arial" color="#0000FF"> 
+        Website</font></td>
+      <td height="27" colspan="8"> <font face="Arial" size="1"> 
+        <input  class="OptInput" type="text" name="Website" value="" size="80" maxlength="100">
+        </font></td>
+      <td width="10" height="27">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="1" height="27">&nbsp;</td>
+      <td width="231" height="27"> <font face="Arial" size="2" color="#0000FF"> 
+        Ngh&#7873; Nghi&#7879;p</font></td>
+      <td height="27" colspan="8"> <font face="Arial" size="1"> 
+        <input  class="OptInput" type="text" name="Profession" value="" size="80" maxlength="100">
+        </font></td>
+      <td width="10" height="27">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="1" height="27">&nbsp;</td>
+      <td width="231" height="27"> <font face="Arial" size="2" color="#0000FF"> 
+        Gia C&#7843;nh</font></td>
+      <td height="27" colspan="8"> <font face="Arial" size="1"> 
+        <input  class="OptInput" type="text" name="Family" value="" size="80" maxlength="100">
+        </font></td>
+      <td width="10" height="27">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="1" height="27">&nbsp;</td>
+      <td width="231" height="27"> <font size="2" face="Arial" color="#0000FF"> 
+        </font></td>
+      <td height="27" colspan="8"> <font face="Arial" size="1"> 
+        <input type="submit" name="Submit" value="Submit" >
+        </font></td>
+      <td width="10" height="27">&nbsp;</td>
+    </tr>
+  </form>
+</table>
+
+
+</body>
+</html>

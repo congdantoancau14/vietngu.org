@@ -1,0 +1,137 @@
+﻿<html><head> 
+</p>
+<title>Phan Tich Van Ban</title>
+<!-- <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"> -->
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"">
+<META content="" name=Keywords>
+<META content="Pham Hai" name=Author>
+<META content="Phan Tich Van Ban" name=description>
+<META content="Truong Vinh Ky"
+name=keywords>
+
+<script Language="JavaScript">
+
+
+function  validateInputs()
+{
+     return true;
+  
+}
+</script>
+
+</head>
+
+
+
+<!-- http://www.vietngu.org/servlet/HanVietChuThich  -->
+<!-- http://www.vietngu.org/servlet/PhanTichVanBan -->
+<!-- http://localhost:8080/nlp/servlet/PhanTichVanBan -->
+
+<form name="ChuThichHanVietForm" method="post" 
+        ACTION="http://www.vietngu.org/servlet/PhanTichVanBan" onSubmit="return validateInputs()">
+    
+<p>
+    
+<p>
+    
+  <table background="images/tablebg.jpg" width="662" border="0" cellspacing="0" cellpadding="0" HEIGHT="511">
+    <tr> 
+      <td width="22" HEIGHT="19" ALIGN="center">&nbsp;</td>
+      <td HEIGHT="19" ALIGN="center" colspan="3" width="565"><b><font size="5" color="#FF0000" face="Arial Unicode MS">Phân 
+        Tích Văn Bản</font></b></td>
+      <td width="69" HEIGHT="19"><font face="Arial Unicode MS"><font size="1" color="#666666">Version 
+        0.64B<BR>
+        May 19,&nbsp; 2004<br>
+        <A HREF="http://www.petrus-tvk.com/cthv-history.html">HIstory</A></font> 
+        </font> 
+        <P><font face="Arial Unicode MS">&nbsp;</font> 
+      </td>
+    </tr>
+    <tr> 
+      <td width="22" HEIGHT="25">&nbsp;</td>
+      <td colspan="3" HEIGHT="25" width="565"> 
+        <div align="center"> <font face="Arial Unicode MS"> 
+          <input type="radio" name="SortOpt" checked value="Increasing">
+          <font size="2">Tần số tăng dần&nbsp; 
+          <input type="radio" name="SortOpt" value="Decreasing">
+          Tần số giảm dần</font></font></div>
+        <p><font face="Arial Unicode MS">&nbsp;</font> 
+      </td>
+    </tr>
+    <tr> 
+      <td width="22" HEIGHT="19">&nbsp;</td>
+      <td width="168" HEIGHT="19"> 
+        <div align="left"> <font face="Arial Unicode MS"> 
+          <input type="checkbox" checked name="IncludeFrequency" value="Yes">
+          <FONT SIZE="2">Cho vào Tần Số</FONT></font> </div>
+      </td>
+      <td width="154" HEIGHT="19"> <font face="Arial Unicode MS"> 
+        <input type="checkbox" name="IncludeLineNumbers" value="Yes">
+        <FONT SIZE="2">Cho vào Số Câu</FONT></font></td>
+      <td width="239" HEIGHT="19"> <font face="Arial Unicode MS"> <FONT SIZE="2">&nbsp;</FONT> 
+        <input type="checkbox" name="IncludeLineRefs" value="Yes"    
+        <FONT SIZE="2">
+        <font size="2">Cho vào nối kết văn bản</font></FONT></td>
+      <td width="69" HEIGHT="19"><font face="Arial Unicode MS">&nbsp;</font></td>
+    </tr>
+    <tr> 
+      <td colspan="5" HEIGHT="324" width="660"> 
+        <div align="center"> <font face="Arial"> 
+          <TEXTAREA name="InputText" rows="20" cols="80" >
+ Trăm năm trong cõi người ta,
+Chữ tài chữ mệnh khéo là ghét nhau.
+Trải qua một cuộc bể dâu,
+Những điều trông thấy mà đau đớn lòng.
+Lạ gì bỉ sắc tư phong,
+Trời xanh quen thói má hồng đánh ghen.
+Cảo thơm lần giở trước đèn,
+Phong tình có lục còn truyền sử xanh.
+Rằng năm Gia Tĩnh triều Minh,
+Bốn phương phẳng lặng, hai kinh vững vàng.
+Có nhà viên ngoại họ Vương,
+Gia tư nghĩ cũng thường thường bực trung.
+Một trai con thứ rốt lòng,
+Vương Quan là chữ, nối dòng nho gia.
+Đầu lòng hai ả tố nga,
+Thúy Kiều là chị, em là Thúy Vân.
+Mai cốt cách, tuyết tinh thần,
+Một người một vẻ, mười phân vẹn mười.
+Vân xem trang trọng khác vời,
+Khuôn trăng đầy đặn, nét ngài nở nang.
+Hoa cười ngọc thốt đoan trang,
+Mây thua nước tóc, tuyết nhường màu da.
+Kiều càng sắc sảo, mặn mà,
+So bề tài, sắc, lại là phần hơn.
+Làn thu thủy, nét xuân sơn,
+Hoa ghen thua thắm, liễu hờn kém xanh.
+Một, hai nghiêng nước nghiêng thành,
+Sắc đành đòi một, tài đành họa hai.
+Thông minh vốn sẵn tư trời,
+Pha nghề thi họa, đủ mùi ca ngâm.
+Cung thương làu bậc ngũ âm,
+Nghề riêng ăn đứt Hồ cầm một trương.
+
+          </TEXTAREA>
+          </font> </div>
+      </td>
+    </tr>
+    <tr> 
+      <td width="22" HEIGHT="26">&nbsp;</td>
+      <input type="hidden"  name="ProcessingCmd"    value = "SortVnText" >
+      <td HEIGHT="26" colspan="3" width="565"> 
+        <div align="center"> <font face="Arial Unicode MS"> 
+          <input type="submit" name="Submit" value="  Go  ">
+          </font> </div>
+      </td>
+      <td width="69" HEIGHT="26">&nbsp;</td>
+    </tr>
+    <tr> 
+      <td width="22" HEIGHT="19">&nbsp;</td>
+      <td HEIGHT="19" colspan="3" width="565"> 
+        <div align="center"> </div>
+      </td>
+      <td width="69" HEIGHT="19">&nbsp;</td>
+    </tr>
+  </table>
+</form>
+</html>
